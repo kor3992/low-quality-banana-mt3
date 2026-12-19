@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,15 +11,10 @@
       color-scheme: light;
       --primary: #49677f;
       --on-primary: #ffffff;
-      --primary-container: #cce5ff;
-      --on-primary-container: #304e65;
       --background: #f7f9ff;
-      --surface: #f7f9ff;
       --surface-container: #edf1f8;
       --surface-container-high: #e7ebf3;
       --on-surface: #191c20;
-      --on-surface-variant: #42474e;
-      --outline: #747980;
       --header: #dceeff;
     }
 
@@ -26,15 +22,10 @@
       color-scheme: dark;
       --primary: #a9cbea;
       --on-primary: #16344a;
-      --primary-container: #304e65;
-      --on-primary-container: #cce5ff;
       --background: #101418;
-      --surface: #101418;
       --surface-container: #1c2229;
       --surface-container-high: #272e37;
       --on-surface: #e0e5ec;
-      --on-surface-variant: #c0c7d0;
-      --outline: #89929c;
       --header: #1c2a36;
     }
 
@@ -66,6 +57,8 @@
 
     .theme-toggle {
       border: none;
+      outline: none;
+      box-shadow: none;
       border-radius: 999px;
       padding: 10px 16px;
       background: var(--surface-container-high);
@@ -85,23 +78,24 @@
       padding: 24px;
       background: var(--surface-container);
       border-radius: 28px;
+      text-align: left;
     }
 
     #banana-btn {
-    display: block;
-    margin-left: 0;
-    border: none;
-    outline: none;
-    box-shadow: none;
-    border-radius: 999px;
-    padding: 14px 22px;
-    font-size: 14px;
-    font-weight: 600;
-    background: var(--primary);
-    color: var(--on-primary);
-    cursor: pointer;
-    transition: filter 0.2s, transform 0.2s;
-  }
+      display: block;
+      margin: 0;
+      border: none;
+      outline: none;
+      box-shadow: none;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-size: 14px;
+      font-weight: 600;
+      background: var(--primary);
+      color: var(--on-primary);
+      cursor: pointer;
+      transition: filter 0.2s, transform 0.2s;
+    }
 
     #banana-btn:hover {
       filter: brightness(1.08);
@@ -137,6 +131,7 @@
 <body>
   <header>
     <span>low quality banana</span>
+
     <button class="theme-toggle" id="theme-toggle" type="button" onclick="toggleTheme()">
       <span id="theme-icon">☾</span>
       <span id="theme-label">Dark mode</span>
@@ -152,7 +147,7 @@
   </div>
 
   <script>
-    const bananaImage = "data:image/jpeg;base64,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";
+    const bananaImage = "data:image/jpeg;base64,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";
 
     document.getElementById("banana-img").src = bananaImage;
 
@@ -166,8 +161,10 @@
 
     function applyTheme(theme) {
       document.documentElement.dataset.theme = theme;
+
       document.getElementById("theme-icon").textContent =
         theme === "dark" ? "☀" : "☾";
+
       document.getElementById("theme-label").textContent =
         theme === "dark" ? "Light mode" : "Dark mode";
     }
@@ -202,14 +199,11 @@
     });
 
     function showBanana() {
-      const img = document.getElementById("banana-img");
-
-      if (img) {
-        img.style.display = "block";
-      }
+      document.getElementById("banana-img").style.display = "block";
     }
 
     applyTheme(getTheme());
   </script>
 </body>
 </html>
+```
