@@ -9,7 +9,7 @@ A button, a low quality banana in material 3 expressive, and nothing else to get
 ### Availability
 
 * **Android** — Native mobile build
-
+* **HTML** — HTML site
 ---
 
 ### Usage
