@@ -31,40 +31,42 @@
 
   <style>
     /* =====================================================================
-       Material You (M3) Tonal Color Roles — Pastel Banana Seed Palette
+       Material You (M3) Tonal Color Roles — Extra Soft Pastel Banana Palette
        Pure tonal separation: zero borders, zero outlines, zero dividers
        ===================================================================== */
     :root,
     [data-theme="light"] {
       color-scheme: light;
-      --md-sys-color-surface: #FFFDF7;
-      --md-sys-color-surface-container-high: #F3EEDB;
-      --md-sys-color-on-surface: #2B281E;
-      --md-sys-color-on-surface-variant: #5E5846;
-      --md-sys-color-primary-container: #F6E27F;
-      --md-sys-color-primary-container-hover: #EED468;
-      --md-sys-color-primary-container-active: #E7CA55;
-      --md-sys-color-on-primary-container: #3D3611;
-      --md-sys-color-switcher-active: #EFE3A8;
-      --md-sys-color-on-switcher-active: #3D3611;
-      --md-sys-color-ripple: rgba(61, 54, 17, 0.14);
-      --md-sys-state-hover-on-surface: rgba(43, 40, 30, 0.06);
+      --md-sys-color-surface: #FFFDF9;
+      --md-sys-color-surface-container: #FBF7E8;
+      --md-sys-color-surface-container-high: #F5F0DC;
+      --md-sys-color-on-surface: #454032;
+      --md-sys-color-on-surface-variant: #7A7461;
+      --md-sys-color-primary-container: #F9ECB0;
+      --md-sys-color-primary-container-hover: #F5E396;
+      --md-sys-color-primary-container-active: #EFE084;
+      --md-sys-color-on-primary-container: #4F4824;
+      --md-sys-color-switcher-active: #F5EBBF;
+      --md-sys-color-on-switcher-active: #4F4824;
+      --md-sys-color-ripple: rgba(79, 72, 36, 0.10);
+      --md-sys-state-hover-on-surface: rgba(69, 64, 50, 0.05);
     }
 
     [data-theme="dark"] {
       color-scheme: dark;
-      --md-sys-color-surface: #161511;
-      --md-sys-color-surface-container-high: #28251B;
-      --md-sys-color-on-surface: #E9E4D8;
-      --md-sys-color-on-surface-variant: #B8B19D;
-      --md-sys-color-primary-container: #E6D68A;
-      --md-sys-color-primary-container-hover: #EEE09D;
-      --md-sys-color-primary-container-active: #F2E6AE;
-      --md-sys-color-on-primary-container: #2B260C;
-      --md-sys-color-switcher-active: #3E3820;
-      --md-sys-color-on-switcher-active: #EDE09E;
-      --md-sys-color-ripple: rgba(43, 38, 12, 0.16);
-      --md-sys-state-hover-on-surface: rgba(233, 228, 216, 0.08);
+      --md-sys-color-surface: #1B1915;
+      --md-sys-color-surface-container: #24221C;
+      --md-sys-color-surface-container-high: #2E2B22;
+      --md-sys-color-on-surface: #EDE8DC;
+      --md-sys-color-on-surface-variant: #C2BBA8;
+      --md-sys-color-primary-container: #EFE3B4;
+      --md-sys-color-primary-container-hover: #F4E9C2;
+      --md-sys-color-primary-container-active: #F7EFCE;
+      --md-sys-color-on-primary-container: #38331B;
+      --md-sys-color-switcher-active: #423D2B;
+      --md-sys-color-on-switcher-active: #F2E8BE;
+      --md-sys-color-ripple: rgba(56, 51, 27, 0.14);
+      --md-sys-state-hover-on-surface: rgba(237, 232, 220, 0.07);
     }
 
     /* =====================================================================
@@ -104,17 +106,21 @@
     }
 
     /* =====================================================================
-       Minimal Top Bar (No border, no shadow)
+       Sticky Tonal Material You Top App Bar (Borderless)
        ===================================================================== */
     .top-app-bar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
       width: 100%;
-      background-color: transparent;
+      background-color: var(--md-sys-color-surface-container);
+      transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
     }
 
     .top-app-bar-inner {
       max-width: 960px;
       margin: 0 auto;
-      padding: 16px 20px;
+      padding: 12px 24px;
       min-height: 64px;
       display: flex;
       align-items: center;
@@ -194,16 +200,18 @@
     }
 
     /* =====================================================================
-       Centered Minimal Stage
+       Top-Left Aligned Content Stage (with breathing room below top bar)
        ===================================================================== */
     .main-content {
       flex: 1;
       width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 16px 64px;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: 40px 24px 64px;
     }
 
     /* M3 Filled Pill Button (Zero border, zero outline) */
@@ -246,7 +254,7 @@
     }
 
     .m3-button:hover::after {
-      opacity: 0.08;
+      opacity: 0.06;
     }
     .m3-button:hover {
       background-color: var(--md-sys-color-primary-container-hover);
@@ -275,7 +283,7 @@
     }
 
     /* =====================================================================
-       Borderless Banana Reveal
+       Borderless Banana Reveal (Left-aligned)
        ===================================================================== */
     .banana-frame-wrapper {
       display: grid;
@@ -297,8 +305,8 @@
     .banana-frame-inner {
       overflow: hidden;
       display: flex;
-      align-items: center;
-      justify-content: center;
+      align-items: flex-start;
+      justify-content: flex-start;
     }
 
     #banana-img {
@@ -331,7 +339,7 @@
   </style>
 </head>
 <body>
-  <!-- Minimal Top Bar -->
+  <!-- Sticky Tonal Top App Bar -->
   <header class="top-app-bar">
     <div class="top-app-bar-inner">
       <h1 class="app-title">low quality banana</h1>
@@ -369,7 +377,7 @@
     </div>
   </header>
 
-  <!-- Centered Ultra-Minimal Stage -->
+  <!-- Top-Left Minimal Stage -->
   <main class="main-content">
     <button
       id="banana-btn"
