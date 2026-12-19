@@ -1,200 +1,495 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>low quality banana</title>
+  <!-- Exact provided base64 JPEG favicon -->
+  <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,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" />
+
+  <!-- Material-style typography: Roboto with clean system-ui fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <script>
+    // Apply initial theme before first paint to prevent flash of wrong theme
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("banana-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var initialTheme = (savedTheme === "light" || savedTheme === "dark")
+          ? savedTheme
+          : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", initialTheme);
+      } catch (e) {
+        var fallbackDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", fallbackDark ? "dark" : "light");
+      }
+    })();
+  </script>
 
   <style>
-    :root {
+    /* =====================================================================
+       Material You (M3) Tonal Color Roles — Pastel Banana Seed Palette
+       Pure tonal separation: zero borders, zero outlines, zero dividers
+       ===================================================================== */
+    :root,
+    [data-theme="light"] {
       color-scheme: light;
-      --primary: #49677f;
-      --on-primary: #ffffff;
-      --background: #f7f9ff;
-      --on-surface: #191c20;
-      --surface-container-high: #e7ebf3;
-      --header: #dceeff;
+      --md-sys-color-surface: #FFFDF7;
+      --md-sys-color-surface-container-high: #F3EEDB;
+      --md-sys-color-on-surface: #2B281E;
+      --md-sys-color-on-surface-variant: #5E5846;
+      --md-sys-color-primary-container: #F6E27F;
+      --md-sys-color-primary-container-hover: #EED468;
+      --md-sys-color-primary-container-active: #E7CA55;
+      --md-sys-color-on-primary-container: #3D3611;
+      --md-sys-color-switcher-active: #EFE3A8;
+      --md-sys-color-on-switcher-active: #3D3611;
+      --md-sys-color-ripple: rgba(61, 54, 17, 0.14);
+      --md-sys-state-hover-on-surface: rgba(43, 40, 30, 0.06);
     }
 
     [data-theme="dark"] {
       color-scheme: dark;
-      --primary: #a9cbea;
-      --on-primary: #16344a;
-      --background: #101418;
-      --on-surface: #e0e5ec;
-      --surface-container-high: #272e37;
-      --header: #1c2a36;
+      --md-sys-color-surface: #161511;
+      --md-sys-color-surface-container-high: #28251B;
+      --md-sys-color-on-surface: #E9E4D8;
+      --md-sys-color-on-surface-variant: #B8B19D;
+      --md-sys-color-primary-container: #E6D68A;
+      --md-sys-color-primary-container-hover: #EEE09D;
+      --md-sys-color-primary-container-active: #F2E6AE;
+      --md-sys-color-on-primary-container: #2B260C;
+      --md-sys-color-switcher-active: #3E3820;
+      --md-sys-color-on-switcher-active: #EDE09E;
+      --md-sys-color-ripple: rgba(43, 38, 12, 0.16);
+      --md-sys-state-hover-on-surface: rgba(233, 228, 216, 0.08);
     }
 
-    * {
+    /* =====================================================================
+       Motion Tokens & Base Reset (Strictly no borders or outlines)
+       ===================================================================== */
+    :root {
+      --md-sys-motion-easing-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1.0);
+      --md-sys-motion-easing-standard: cubic-bezier(0.2, 0.0, 0.0, 1.0);
+      --md-sys-motion-duration-short: 200ms;
+      --md-sys-motion-duration-medium: 360ms;
+    }
+
+    *, *::before, *::after {
       box-sizing: border-box;
+      border: none;
+      outline: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
     }
 
     body {
-      margin: 0;
+      font-family: "Roboto", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface);
+      -webkit-font-smoothing: antialiased;
+      transition:
+        background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+        color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+      display: flex;
+      flex-direction: column;
       min-height: 100vh;
-      font-family: Roboto, Arial, sans-serif;
-      background: var(--background);
-      color: var(--on-surface);
-      transition: background 0.25s, color 0.25s;
+      overflow-x: hidden;
     }
 
-    header {
-      min-height: 72px;
-      padding: 16px 24px;
-      background: var(--header);
-      color: var(--on-surface);
+    /* =====================================================================
+       Minimal Top Bar (No border, no shadow)
+       ===================================================================== */
+    .top-app-bar {
+      width: 100%;
+      background-color: transparent;
+    }
+
+    .top-app-bar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      min-height: 64px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      font-size: 22px;
-      font-weight: 600;
     }
 
-    .theme-toggle {
-      border: 0;
-      outline: 0;
-      box-shadow: none;
-      border-radius: 999px;
-      padding: 10px 16px;
-      background: var(--surface-container-high);
-      color: var(--on-surface);
-      cursor: pointer;
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .theme-toggle:hover {
-      filter: brightness(0.96);
-    }
-
-    #banana-btn {
-      display: block;
+    .app-title {
       margin: 0;
-      padding: 14px 22px;
-      border: 0;
-      outline: 0;
-      box-shadow: none;
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 28px;
+      letter-spacing: 0;
+      color: var(--md-sys-color-on-surface);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* =====================================================================
+       Borderless Tonal Pill Theme Switcher (Emoji-free inline SVG icons)
+       ===================================================================== */
+    .theme-segmented {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--md-sys-color-surface-container-high);
+      border: none;
+      outline: none;
+      border-radius: 9999px;
+      padding: 4px;
+      gap: 2px;
+      flex-shrink: 0;
+      transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+    }
+
+    .theme-segment {
+      position: relative;
+      overflow: hidden;
       appearance: none;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 600;
-      background: var(--primary);
-      color: var(--on-primary);
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--md-sys-color-on-surface-variant);
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      transition: filter 0.2s, transform 0.2s;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition:
+        background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+        color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
     }
 
-    #banana-btn:hover {
-      filter: brightness(1.08);
+    .theme-segment:hover::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: var(--md-sys-state-hover-on-surface);
+      pointer-events: none;
     }
 
-    #banana-btn:active {
-      transform: scale(0.97);
+    .theme-segment[aria-pressed="true"] {
+      background-color: var(--md-sys-color-switcher-active);
+      color: var(--md-sys-color-on-switcher-active);
+    }
+
+    .theme-segment svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+      fill: currentColor;
+    }
+
+    /* =====================================================================
+       Centered Minimal Stage
+       ===================================================================== */
+    .main-content {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 64px;
+    }
+
+    /* M3 Filled Pill Button (Zero border, zero outline) */
+    .m3-button {
+      position: relative;
+      overflow: hidden;
+      appearance: none;
+      border: none;
+      outline: none;
+      border-radius: 9999px;
+      min-height: 52px;
+      padding: 14px 28px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.25px;
+      line-height: 20px;
+      cursor: pointer;
+      user-select: none;
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-tap-highlight-color: transparent;
+      transition:
+        background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+        color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+        transform 120ms var(--md-sys-motion-easing-standard);
+    }
+
+    .m3-button::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: currentColor;
+      opacity: 0;
+      transition: opacity 150ms var(--md-sys-motion-easing-standard);
+      pointer-events: none;
+    }
+
+    .m3-button:hover::after {
+      opacity: 0.08;
+    }
+    .m3-button:hover {
+      background-color: var(--md-sys-color-primary-container-hover);
+    }
+
+    .m3-button:active {
+      background-color: var(--md-sys-color-primary-container-active);
+      transform: scale(0.985);
+    }
+
+    /* Ripple circle element */
+    .ripple-ink {
+      position: absolute;
+      border-radius: 9999px;
+      transform: scale(0);
+      background-color: var(--md-sys-color-ripple);
+      pointer-events: none;
+      animation: m3-ripple 520ms var(--md-sys-motion-easing-emphasized-decelerate) forwards;
+    }
+
+    @keyframes m3-ripple {
+      to {
+        transform: scale(2.8);
+        opacity: 0;
+      }
+    }
+
+    /* =====================================================================
+       Borderless Banana Reveal
+       ===================================================================== */
+    .banana-frame-wrapper {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-top: 0;
+      transition:
+        grid-template-rows var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-emphasized-decelerate),
+        opacity var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-emphasized-decelerate),
+        margin-top var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-emphasized-decelerate);
+    }
+
+    .banana-frame-wrapper.is-visible {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 28px;
+    }
+
+    .banana-frame-inner {
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     #banana-img {
-      display: none;
-      margin-top: 20px;
-      margin-left: 0;
+      display: block;
       width: 240px;
       max-width: 100%;
       height: auto;
-      border-radius: 16px;
+      border-radius: 24px;
+      border: none;
+      outline: none;
+      image-rendering: smooth;
+      transform: scale(0.92);
+      opacity: 0;
+      transition:
+        transform var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-emphasized-decelerate),
+        opacity var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-emphasized-decelerate);
     }
 
-    @media (max-width: 480px) {
-      header {
-        padding: 16px;
-        font-size: 18px;
+    .banana-frame-wrapper.is-visible #banana-img {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
       }
     }
   </style>
 </head>
-
 <body>
-  <header>
-    <span>low quality banana</span>
+  <!-- Minimal Top Bar -->
+  <header class="top-app-bar">
+    <div class="top-app-bar-inner">
+      <h1 class="app-title">low quality banana</h1>
 
-    <button
-      class="theme-toggle"
-      id="theme-toggle"
-      type="button"
-      onclick="toggleTheme()"
-    >
-      <span id="theme-icon">☾</span>
-      <span id="theme-label">Dark mode</span>
-    </button>
+      <!-- Borderless Tonal Pill Light/Dark Mode Switcher (No Emojis) -->
+      <div class="theme-segmented" role="group" aria-label="Color theme">
+        <button
+          type="button"
+          class="theme-segment"
+          id="theme-light-btn"
+          aria-pressed="false"
+          aria-label="Light mode"
+          title="Light mode"
+        >
+          <!-- Material Symbols light_mode SVG -->
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zm0 8c-1.65 0-3-1.35-3-3s1.35-3 3-3 3 1.35 3 3-1.35 3-3 3zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 0 0 0-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="theme-segment"
+          id="theme-dark-btn"
+          aria-pressed="false"
+          aria-label="Dark mode"
+          title="Dark mode"
+        >
+          <!-- Material Symbols dark_mode SVG -->
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
   </header>
 
-  <button id="banana-btn" type="button" onclick="showBanana()">
-    CLICK ME FOR LOW QUALITY BANANA
-  </button>
+  <!-- Centered Ultra-Minimal Stage -->
+  <main class="main-content">
+    <button
+      id="banana-btn"
+      class="m3-button"
+      type="button"
+      aria-expanded="false"
+      aria-controls="banana-frame"
+    >
+      CLICK ME FOR LOW QUALITY BANANA
+    </button>
 
-  <img id="banana-img" alt="low quality banana">
+    <div class="banana-frame-wrapper" id="banana-frame" aria-hidden="true">
+      <div class="banana-frame-inner">
+        <img
+          id="banana-img"
+          src="data:image/jpeg;base64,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"
+          alt="low quality banana"
+        />
+      </div>
+    </div>
+  </main>
 
   <script>
-    const bananaImage = "data:image/jpeg;base64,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";
+    (function () {
+      var STORAGE_KEY = "banana-theme";
+      var root = document.documentElement;
+      var lightBtn = document.getElementById("theme-light-btn");
+      var darkBtn = document.getElementById("theme-dark-btn");
+      var bananaBtn = document.getElementById("banana-btn");
+      var bananaFrame = document.getElementById("banana-frame");
+      var mediaQuery = window.matchMedia
+        ? window.matchMedia("(prefers-color-scheme: dark)")
+        : null;
 
-    const banana = document.getElementById("banana-img");
-    banana.src = bananaImage;
-
-    const favicon = document.createElement("link");
-    favicon.rel = "icon";
-    favicon.type = "image/jpeg";
-    favicon.href = bananaImage;
-    document.head.appendChild(favicon);
-
-    const themeMedia = window.matchMedia("(prefers-color-scheme: dark)");
-
-    function applyTheme(theme) {
-      document.documentElement.dataset.theme = theme;
-
-      document.getElementById("theme-icon").textContent =
-        theme === "dark" ? "☀" : "☾";
-
-      document.getElementById("theme-label").textContent =
-        theme === "dark" ? "Light mode" : "Dark mode";
-    }
-
-    function getTheme() {
-      const savedTheme = localStorage.getItem("theme");
-
-      if (savedTheme === "light" || savedTheme === "dark") {
-        return savedTheme;
+      function getSavedTheme() {
+        try {
+          var value = localStorage.getItem(STORAGE_KEY);
+          return value === "light" || value === "dark" ? value : null;
+        } catch (err) {
+          return null;
+        }
       }
 
-      return themeMedia.matches ? "dark" : "light";
-    }
-
-    function toggleTheme() {
-      const newTheme =
-        document.documentElement.dataset.theme === "dark"
-          ? "light"
-          : "dark";
-
-      localStorage.setItem("theme", newTheme);
-      applyTheme(newTheme);
-    }
-
-    function resetTheme() {
-      localStorage.removeItem("theme");
-      applyTheme(themeMedia.matches ? "dark" : "light");
-    }
-
-    themeMedia.addEventListener("change", () => {
-      if (!localStorage.getItem("theme")) {
-        applyTheme(themeMedia.matches ? "dark" : "light");
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        if (lightBtn) {
+          lightBtn.setAttribute("aria-pressed", theme === "light" ? "true" : "false");
+        }
+        if (darkBtn) {
+          darkBtn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+        }
       }
-    });
 
-    function showBanana() {
-      banana.style.display = "block";
-    }
+      function setManualTheme(theme) {
+        try {
+          localStorage.setItem(STORAGE_KEY, theme);
+        } catch (err) {
+          // Ignore storage restrictions
+        }
+        applyTheme(theme);
+      }
 
-    applyTheme(getTheme());
+      var saved = getSavedTheme();
+      applyTheme(saved || (mediaQuery && mediaQuery.matches ? "dark" : "light"));
+
+      if (mediaQuery) {
+        var handleSystemThemeChange = function (event) {
+          if (!getSavedTheme()) {
+            applyTheme(event.matches ? "dark" : "light");
+          }
+        };
+        if (typeof mediaQuery.addEventListener === "function") {
+          mediaQuery.addEventListener("change", handleSystemThemeChange);
+        } else if (typeof mediaQuery.addListener === "function") {
+          mediaQuery.addListener(handleSystemThemeChange);
+        }
+      }
+
+      if (lightBtn) {
+        lightBtn.addEventListener("click", function () {
+          setManualTheme("light");
+        });
+      }
+      if (darkBtn) {
+        darkBtn.addEventListener("click", function () {
+          setManualTheme("dark");
+        });
+      }
+
+      function attachRipple(button) {
+        if (!button) return;
+        button.addEventListener("pointerdown", function (event) {
+          var rect = button.getBoundingClientRect();
+          var size = Math.max(rect.width, rect.height);
+          var ripple = document.createElement("span");
+          ripple.className = "ripple-ink";
+          ripple.style.width = size + "px";
+          ripple.style.height = size + "px";
+          ripple.style.left = (event.clientX - rect.left - size / 2) + "px";
+          ripple.style.top = (event.clientY - rect.top - size / 2) + "px";
+
+          button.appendChild(ripple);
+          ripple.addEventListener("animationend", function () {
+            ripple.remove();
+          });
+        });
+      }
+
+      attachRipple(bananaBtn);
+      attachRipple(lightBtn);
+      attachRipple(darkBtn);
+
+      if (bananaBtn && bananaFrame) {
+        bananaBtn.addEventListener("click", function () {
+          bananaFrame.classList.add("is-visible");
+          bananaFrame.setAttribute("aria-hidden", "false");
+          bananaBtn.setAttribute("aria-expanded", "true");
+        });
+      }
+    })();
   </script>
 </body>
 </html>
